@@ -1,6 +1,20 @@
 {
   "items": [
     {
+      "name": "Clean pincho",
+      "list": "Recurring Tasks"
+    },
+    {
+      "name": "Groom pincho",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
+      "name": "Meal planning",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
       "name": "Decide what to do with living room carpet",
       "list": "To Do"
     },
@@ -80,6 +94,11 @@
       "added": "2026-12-01T07:16:09.225Z"
     },
     {
+      "name": "Take family photo for Leo's school",
+      "list": "To Do",
+      "added": "2026-12-01T08:45:56.698Z"
+    },
+    {
       "name": "Pencils",
       "list": "Things To Buy",
       "added": "2026-11-14T10:00:40.804Z"
@@ -108,20 +127,6 @@
       "name": "Beef stock",
       "list": "Grocery List",
       "added": "2026-11-28T19:17:38.552Z"
-    },
-    {
-      "name": "Clean pincho",
-      "list": "Recurring Tasks"
-    },
-    {
-      "name": "Groom pincho",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
-    },
-    {
-      "name": "Meal planning",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
     }
   ]
 }
