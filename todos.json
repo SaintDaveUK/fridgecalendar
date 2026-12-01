@@ -10,10 +10,6 @@
       "added": "2026-10-22T06:10:21.852Z"
     },
     {
-      "name": "Put away cot in hallway",
-      "list": "To Do"
-    },
-    {
       "name": "NordVPN",
       "list": "To Do",
       "added": "2026-10-22T17:35:40.894Z"
@@ -132,6 +128,11 @@
       "name": "Beef stock",
       "list": "Grocery List",
       "added": "2026-11-28T19:17:38.552Z"
+    },
+    {
+      "name": "Caldo vegetal",
+      "list": "Grocery List",
+      "added": "2026-12-01T16:55:09.093Z"
     }
   ]
 }
