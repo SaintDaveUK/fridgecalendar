@@ -1,6 +1,16 @@
 {
   "items": [
     {
+      "name": "Pencils",
+      "list": "Things To Buy",
+      "added": "2026-11-14T10:00:40.804Z"
+    },
+    {
+      "name": "Leña",
+      "list": "Things To Buy",
+      "added": "2026-11-22T17:24:16.373Z"
+    },
+    {
       "name": "Clean pincho",
       "list": "Recurring Tasks"
     },
@@ -128,16 +138,6 @@
       "name": "Caldo vegetal",
       "list": "Grocery List",
       "added": "2026-12-01T16:55:09.093Z"
-    },
-    {
-      "name": "Pencils",
-      "list": "Things To Buy",
-      "added": "2026-11-14T10:00:40.804Z"
-    },
-    {
-      "name": "Leña",
-      "list": "Things To Buy",
-      "added": "2026-11-22T17:24:16.373Z"
     }
   ]
 }
