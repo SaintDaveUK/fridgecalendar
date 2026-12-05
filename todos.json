@@ -1,33 +1,39 @@
 {
   "items": [
     {
-      "name": "Pencils",
-      "list": "Things To Buy",
-      "added": "2026-11-14T10:00:40.804Z"
+      "name": "Belows",
+      "list": "Grocery List",
+      "added": "2026-11-14T10:25:28.639Z"
     },
     {
-      "name": "Leña",
-      "list": "Things To Buy",
-      "added": "2026-11-22T17:24:16.373Z"
+      "name": "Basmati",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:25:55.954Z"
     },
     {
-      "name": "Calcetines para Leo",
-      "list": "Things To Buy",
-      "added": "2026-12-03T18:33:40.110Z"
+      "name": "Spring onions",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:28:59.440Z"
     },
     {
-      "name": "Clean pincho",
-      "list": "Recurring Tasks"
+      "name": "Cheddar Cheese",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:28:59.440Z"
     },
     {
-      "name": "Groom pincho",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "Sweetcorn",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:25:55.954Z"
     },
     {
-      "name": "Meal planning",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "Ramen noodles",
+      "list": "Grocery List",
+      "added": "2026-12-05T10:32:43.581Z"
+    },
+    {
+      "name": "String",
+      "list": "Grocery List",
+      "added": "2026-12-05T10:32:43.581Z"
     },
     {
       "name": "Decide what to do with living room carpet",
@@ -110,39 +116,33 @@
       "added": "2026-12-04T12:07:53.559Z"
     },
     {
-      "name": "Belows",
-      "list": "Grocery List",
-      "added": "2026-11-14T10:25:28.639Z"
+      "name": "Clean pincho",
+      "list": "Recurring Tasks"
     },
     {
-      "name": "Basmati",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:25:55.954Z"
+      "name": "Groom pincho",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
     },
     {
-      "name": "Spring onions",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:28:59.440Z"
+      "name": "Meal planning",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
     },
     {
-      "name": "Cheddar Cheese",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:28:59.440Z"
+      "name": "Pencils",
+      "list": "Things To Buy",
+      "added": "2026-11-14T10:00:40.804Z"
     },
     {
-      "name": "Sweetcorn",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:25:55.954Z"
+      "name": "Leña",
+      "list": "Things To Buy",
+      "added": "2026-11-22T17:24:16.373Z"
     },
     {
-      "name": "Ramen noodles",
-      "list": "Grocery List",
-      "added": "2026-12-05T10:32:43.581Z"
-    },
-    {
-      "name": "String",
-      "list": "Grocery List",
-      "added": "2026-12-05T10:32:43.581Z"
+      "name": "Calcetines para Leo",
+      "list": "Things To Buy",
+      "added": "2026-12-03T18:33:40.110Z"
     }
   ]
 }
