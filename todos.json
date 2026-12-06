@@ -1,41 +1,6 @@
 {
   "items": [
     {
-      "name": "Belows",
-      "list": "Grocery List",
-      "added": "2026-11-14T10:25:28.639Z"
-    },
-    {
-      "name": "Basmati",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:25:55.954Z"
-    },
-    {
-      "name": "Spring onions",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:28:59.440Z"
-    },
-    {
-      "name": "Cheddar Cheese",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:28:59.440Z"
-    },
-    {
-      "name": "Sweetcorn",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:25:55.954Z"
-    },
-    {
-      "name": "Ramen noodles",
-      "list": "Grocery List",
-      "added": "2026-12-05T10:32:43.581Z"
-    },
-    {
-      "name": "String",
-      "list": "Grocery List",
-      "added": "2026-12-05T10:32:43.581Z"
-    },
-    {
       "name": "Clean pincho",
       "list": "Recurring Tasks"
     },
@@ -128,6 +93,41 @@
       "name": "Fix tippi back into the living room",
       "list": "To Do",
       "added": "2026-12-04T12:07:53.559Z"
+    },
+    {
+      "name": "Belows",
+      "list": "Grocery List",
+      "added": "2026-11-14T10:25:28.639Z"
+    },
+    {
+      "name": "Basmati",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:25:55.954Z"
+    },
+    {
+      "name": "Spring onions",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:28:59.440Z"
+    },
+    {
+      "name": "Cheddar Cheese",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:28:59.440Z"
+    },
+    {
+      "name": "Sweetcorn",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:25:55.954Z"
+    },
+    {
+      "name": "Ramen noodles",
+      "list": "Grocery List",
+      "added": "2026-12-05T10:32:43.581Z"
+    },
+    {
+      "name": "String",
+      "list": "Grocery List",
+      "added": "2026-12-05T10:32:43.581Z"
     },
     {
       "name": "Pencils",
