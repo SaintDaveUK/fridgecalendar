@@ -1,6 +1,61 @@
 {
   "items": [
     {
+      "name": "Bok Choy",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:32:01.771Z"
+    },
+    {
+      "name": "Belows",
+      "list": "Grocery List",
+      "added": "2026-11-14T10:25:28.639Z"
+    },
+    {
+      "name": "Spring onions",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:28:59.440Z"
+    },
+    {
+      "name": "Cheddar Cheese",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:28:59.440Z"
+    },
+    {
+      "name": "Sweetcorn",
+      "list": "Grocery List",
+      "added": "2026-12-05T17:25:55.954Z"
+    },
+    {
+      "name": "String",
+      "list": "Grocery List",
+      "added": "2026-12-05T10:32:43.581Z"
+    },
+    {
+      "name": "Carrots",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:25:37.754Z"
+    },
+    {
+      "name": "Shiro miso",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:28:58.534Z"
+    },
+    {
+      "name": "Sake",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:28:58.534Z"
+    },
+    {
+      "name": "Garlic Cloves",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:28:58.534Z"
+    },
+    {
+      "name": "Shiitake Mushrooms",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:28:58.534Z"
+    },
+    {
       "name": "Decide what to do with living room carpet",
       "list": "To Do"
     },
@@ -108,66 +163,6 @@
       "name": "Meal planning",
       "list": "Recurring Tasks",
       "added": "2026-10-24T15:06:40.222Z"
-    },
-    {
-      "name": "Bok Choy",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:32:01.771Z"
-    },
-    {
-      "name": "Belows",
-      "list": "Grocery List",
-      "added": "2026-11-14T10:25:28.639Z"
-    },
-    {
-      "name": "Basmati",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:25:55.954Z"
-    },
-    {
-      "name": "Spring onions",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:28:59.440Z"
-    },
-    {
-      "name": "Cheddar Cheese",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:28:59.440Z"
-    },
-    {
-      "name": "Sweetcorn",
-      "list": "Grocery List",
-      "added": "2026-12-05T17:25:55.954Z"
-    },
-    {
-      "name": "String",
-      "list": "Grocery List",
-      "added": "2026-12-05T10:32:43.581Z"
-    },
-    {
-      "name": "Carrots",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:25:37.754Z"
-    },
-    {
-      "name": "Shiro miso",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:28:58.534Z"
-    },
-    {
-      "name": "Sake",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:28:58.534Z"
-    },
-    {
-      "name": "Garlic Cloves",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:28:58.534Z"
-    },
-    {
-      "name": "Shiitake Mushrooms",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:28:58.534Z"
     }
   ]
 }
