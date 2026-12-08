@@ -211,7 +211,7 @@ body {
 .day-num-cell.today {
   color: #ffffff;
   font-weight: 400;
-  animation: pulse-white 2s ease-in-out infinite;
+  animation: pulse-white 4s ease-in-out infinite;
 }
 
 .day-num-cell.past { color: #3d444d; opacity: 0.5; }
@@ -357,7 +357,7 @@ body {
 
 .sd-col.today-col .sd-datenum {
   color: #ffffff;
-  animation: pulse-white 2s ease-in-out infinite;
+  animation: pulse-white 4s ease-in-out infinite;
 }
 
 .sd-weather {
@@ -625,8 +625,8 @@ body.widget-mode #widget { display: flex; }
 
 .todo-new { animation: todo-flash 1.2s ease-in-out infinite; }
 @keyframes todo-flash {
-  0%, 100% { filter: brightness(1); box-shadow: 2px 3px 6px rgba(0,0,0,0.45); }
-  50%      { filter: brightness(1.35); box-shadow: 0 0 14px 4px rgba(255,255,255,0.85); }
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
 }
 
 #todo-eye {
