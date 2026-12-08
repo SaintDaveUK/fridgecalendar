@@ -94,7 +94,8 @@ window.Todos = (function () {
     });
   }
 
-  const STICKERS = ['\u2B50', '\u2764\uFE0F', '\uD83C\uDF40', '\uD83C\uDF1F', '\uD83C\uDF3C', '\uD83D\uDD25', '\uD83C\uDF08', '\uD83D\uDC1E', '\uD83C\uDF4E', '\u26A1', '\uD83C\uDF19', '\uD83C\uDF88'];
+  // Plain text only: strip emoji and decorative symbols (astral-plane chars, arrows/symbols/dingbats, variation selectors, ZWJ)
+  const stripDeco = t => (t.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2190-\u2BFF\u3030\u303D\u3297\u3299\uFE00-\uFE0F\u200D\u20E3\u00A9\u00AE\u2122]/g, '').replace(/\s+/g, ' ').trim()) || t;
   const DECOS = ['pin', 'tape', 'fold', 'stripe', 'dots'];
 
   // Confirm dialog, then ask the relay to tick the item off in AnyList
@@ -198,10 +199,9 @@ window.Todos = (function () {
         el.className = 'todo-note deco-' + DECOS[(h >>> 9) % DECOS.length] + (isNew(it) ? ' todo-new' : '');
         const inner = document.createElement('span');
         inner.className = 'todo-text';
-        inner.textContent = it.name;
+        inner.textContent = stripDeco(it.name);
         el.appendChild(inner);
         el.title = it.list;
-        el.dataset.sticker = STICKERS[(h >>> 13) % STICKERS.length];
         el.style.width = side + 'px';
         el.style.height = side + 'px';
         el.style.background = 'linear-gradient(' + (150 + (h >>> 5) % 60) + 'deg, hsl(' + hue + ',70%,80%), hsl(' + hue + ',68%,68%))';
