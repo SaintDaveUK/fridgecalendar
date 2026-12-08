@@ -17,7 +17,9 @@ function saveCalendars(list) {
 
 let ICS_URLS = getStoredCalendars();
 
-const REFRESH_MS = 60 * 1000;   // calendar.ics is refreshed server-side about once a minute
+// Live calendar endpoint (relay/calendar-worker.js). Empty = use the synced calendar.ics only.
+const CAL_URL = '';
+const REFRESH_MS = CAL_URL ? 20 * 1000 : 60 * 1000;   // calendar.ics itself is refreshed server-side about once a minute
 const LABELS = {
   en: {
     months:    ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -261,6 +263,7 @@ async function fetchAllCalendarsInner() {
   await Promise.all(ICS_URLS.map(async ({ url, color }) => {
     try {
       const proxies = [
+        ...(CAL_URL ? [() => CAL_URL] : []),
         () => 'calendar.ics?ts=' + Date.now(),  // cache-bust: fridge caches plain fetches
         u => u,
         u => 'https://corsproxy.io/?' + encodeURIComponent(u),
