@@ -28,15 +28,21 @@ jobs:
           ANYLIST_LISTS: ${{ secrets.ANYLIST_LISTS }}  # optional
           NODE_PATH: relay/node_modules
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ICS_URL: ${{ secrets.ICS_URL }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           end=$((SECONDS + 55*60))
+          n=0
           while true; do
-            node relay/anylist-sync.js || echo "sync failed, will retry"
-            git add todos.json
+            # calendar every pass (~1 min); AnyList every 3rd pass (~3 min)
+            curl -sSL --fail "$ICS_URL" -o calendar.ics.new && mv calendar.ics.new calendar.ics || echo "calendar fetch failed"
+            rm -f calendar.ics.new
+            if [ $((n % 3)) -eq 0 ]; then node relay/anylist-sync.js || echo "sync failed, will retry"; fi
+            n=$((n + 1))
+            git add todos.json calendar.ics
             if ! git diff --staged --quiet; then
-              git commit -m "Sync AnyList todos"
+              git commit -m "Sync calendar and AnyList todos"
               for i in 1 2 3; do
                 git pull --rebase origin gh-pages && git push origin HEAD:gh-pages && break
                 sleep 5
@@ -45,7 +51,7 @@ jobs:
               curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true
             fi
             [ $SECONDS -ge $end ] && break
-            sleep 180
+            sleep 60
           done
       - name: Start next run
         if: always()
