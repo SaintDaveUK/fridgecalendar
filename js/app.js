@@ -178,13 +178,9 @@ function initAnalogClock() {
     minHand.style.transform  = `rotate(${m * 6}deg)`;
     hourHand.style.transform = `rotate(${h * 30}deg)`;
   }
-  function frame() {
-    draw();
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-  // Fallback: if rAF is throttled/paused, keep the hands moving (choppier but alive)
-  setInterval(() => { if (Date.now() - lastDraw > 500) draw(); }, 250);
+  // Redraw once a second from the clock tick (a 60fps requestAnimationFrame loop
+  // keeps the Tizen browser's compositor busy 24/7 and is the main crash suspect).
+  return draw;
 }
 
 function startClock() {
@@ -204,8 +200,9 @@ function startClock() {
   }
   tick();
   updateSpanishWord();
-  initAnalogClock();
-  setInterval(tick, 1000);
+  const drawAnalog = initAnalogClock();
+  setInterval(function () { tick(); drawAnalog(); }, 1000);
+  drawAnalog();
 }
 
 function init() {
@@ -268,7 +265,7 @@ function init() {
         // Navigate to a cache-busted URL — plain reload() can serve stale cached HTML on Tizen
         if (newV && newV !== myV) location.replace(location.pathname + '?r=' + Date.now());
       } catch {}
-    }, 45 * 1000);
+    }, 5 * 60 * 1000);
   }
 }
 
@@ -299,7 +296,14 @@ function setOfflineBanner(offline) {
     (lastFetchOk ? ' (last update ' + _timeFmt.format(new Date(lastFetchOk)) + ')' : '');
 }
 
+let fetching = false;
 async function fetchAllCalendars() {
+  if (fetching) return;   // never stack overlapping refreshes
+  fetching = true;
+  try { await fetchAllCalendarsInner(); } finally { fetching = false; }
+}
+
+async function fetchAllCalendarsInner() {
   setStatus('Updating...');
   const newEvents = [];
   let anySuccess = false;
