@@ -17,7 +17,7 @@ function saveCalendars(list) {
 
 let ICS_URLS = getStoredCalendars();
 
-const REFRESH_MS = 10 * 60 * 1000;
+const REFRESH_MS = 60 * 1000;   // calendar.ics is refreshed server-side about once a minute
 const LABELS = {
   en: {
     months:    ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -136,53 +136,6 @@ function updateSpanishWord() {
   el.innerHTML = '🇪🇸 <i>' + es + '</i> (' + en + ')';
 }
 
-function initAnalogClock() {
-  const bar = document.getElementById('clock-bar');
-  bar.style.position = 'relative';
-  const size = 120;
-
-  const face = document.createElement('div');
-  face.id = 'analog-clock';
-  face.style.cssText = `position:absolute;right:40px;top:50%;transform:translateY(-50%);width:${size}px;height:${size}px;border:3px solid rgba(255,255,255,0.25);border-radius:50%;`;
-
-  for (let i = 0; i < 12; i++) {
-    const major = i % 3 === 0;
-    const tick = document.createElement('div');
-    tick.style.cssText = `position:absolute;left:50%;top:50%;width:${major ? 3 : 2}px;height:${major ? 10 : 6}px;background:rgba(255,255,255,${major ? 0.5 : 0.28});transform:translate(-50%,-50%) rotate(${i * 30}deg) translateY(-${size / 2 - 9}px);`;
-    face.appendChild(tick);
-  }
-
-  function makeHand(width, length, color) {
-    const hand = document.createElement('div');
-    hand.style.cssText = `position:absolute;left:50%;bottom:50%;width:${width}px;height:${length}px;background:${color};transform-origin:50% 100%;border-radius:${width}px;margin-left:${-width / 2}px;`;
-    face.appendChild(hand);
-    return hand;
-  }
-  const hourHand = makeHand(5, size * 0.26, '#e6edf3');
-  const minHand  = makeHand(3.5, size * 0.38, '#e6edf3');
-  const secHand  = makeHand(1.5, size * 0.43, '#f85149');
-
-  const hub = document.createElement('div');
-  hub.style.cssText = 'position:absolute;left:50%;top:50%;width:9px;height:9px;background:#f85149;border-radius:50%;transform:translate(-50%,-50%);';
-  face.appendChild(hub);
-  bar.appendChild(face);
-
-  let lastDraw = 0;
-  function draw() {
-    lastDraw = Date.now();
-    const now = new Date();
-    const s = now.getSeconds() + now.getMilliseconds() / 1000;
-    const m = now.getMinutes() + s / 60;
-    const h = (now.getHours() % 12) + m / 60;
-    secHand.style.transform  = `rotate(${s * 6}deg)`;
-    minHand.style.transform  = `rotate(${m * 6}deg)`;
-    hourHand.style.transform = `rotate(${h * 30}deg)`;
-  }
-  // Redraw once a second from the clock tick (a 60fps requestAnimationFrame loop
-  // keeps the Tizen browser's compositor busy 24/7 and is the main crash suspect).
-  return draw;
-}
-
 function startClock() {
   let lastDay = new Date().getDate();
   function tick() {
@@ -200,9 +153,7 @@ function startClock() {
   }
   tick();
   updateSpanishWord();
-  const drawAnalog = initAnalogClock();
-  setInterval(function () { tick(); drawAnalog(); }, 1000);
-  drawAnalog();
+  setInterval(tick, 1000);
 }
 
 function init() {
