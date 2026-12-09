@@ -19,7 +19,7 @@ let ICS_URLS = getStoredCalendars();
 
 // Live calendar endpoint (relay/calendar-worker.js). Empty = use the synced calendar.ics only.
 const CAL_URL = '';
-const REFRESH_MS = CAL_URL ? 20 * 1000 : 60 * 1000;   // calendar.ics itself is refreshed server-side about once a minute
+const REFRESH_MS = 60 * 1000;   // calendar.ics itself is refreshed server-side about once a minute
 const LABELS = {
   en: {
     months:    ['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -256,10 +256,12 @@ async function fetchAllCalendars() {
   try { await fetchAllCalendarsInner(); } finally { fetching = false; }
 }
 
+const lastIcsSig = {};   // url -> content signature of the last parse, so unchanged feeds skip weather + re-render
 async function fetchAllCalendarsInner() {
   setStatus('Updating...');
   const newEvents = [];
   let anySuccess = false;
+  let anyChanged = false;
   await Promise.all(ICS_URLS.map(async ({ url, color }) => {
     try {
       const proxies = [
@@ -288,6 +290,10 @@ async function fetchAllCalendarsInner() {
       clearTimeout(timer2);
       setStatus('Parsing ' + text.length + ' bytes...');
       const events = parseICS(text).map(e => ({ ...e, color }));
+      // The server rewrites DTSTAMP and event order every minute, so compare parsed content, not raw text
+      const sig = events.map(e => [+e.start, +(e.end || 0), e.title, e.location, e.description, e.color].join('|')).sort().join('\n');
+      if (sig !== lastIcsSig[url]) anyChanged = true;
+      lastIcsSig[url] = sig;
       setStatus('Got ' + events.length + ' events');
       newEvents.push(...events);
       anySuccess = true;
@@ -300,6 +306,8 @@ async function fetchAllCalendarsInner() {
     lastFetchOk = Date.now();
   }
   setOfflineBanner(!anySuccess);
+  // Nothing new: the once-a-minute render timer keeps time-based styling current, so skip weather + full DOM rebuild
+  if (anySuccess && !anyChanged) { setStatus('Updated ' + new Date().toLocaleTimeString()); return; }
   await Weather.init(allEvents);
   if (currentView === '7day') {
     render7Day();

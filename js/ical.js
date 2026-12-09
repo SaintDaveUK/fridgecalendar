@@ -7,12 +7,13 @@ window.parseICS = function(text) {
   let current = {};
 
   // Offset (ms) of Europe/Madrid from UTC at instant t
+  // Built once: constructing an Intl formatter per date was the main parse cost and churned memory
+  const f = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Madrid', hour12: false,
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
   function madridOffset(t) {
-    const f = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Europe/Madrid', hour12: false,
-      year: 'numeric', month: '2-digit', day: '2-digit',
-      hour: '2-digit', minute: '2-digit', second: '2-digit'
-    });
     const p = {};
     f.formatToParts(new Date(t)).forEach(x => { p[x.type] = x.value; });
     return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) - t;
