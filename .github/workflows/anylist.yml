@@ -32,11 +32,29 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Google rewrites DTSTAMP and shuffles event order on every export; normalise so unchanged calendars give no commit
+          cat > /tmp/norm-ics.py <<'PYEOF'
+          import sys
+          p = sys.argv[1]
+          lines = open(p, encoding='utf-8', newline='').read().replace('\r\n', '\n').split('\n')
+          head, blocks, tail, cur, mode = [], [], [], None, 'head'
+          for l in lines:
+              if l == 'BEGIN:VEVENT':
+                  cur = [l]; mode = 'ev'
+              elif l == 'END:VEVENT':
+                  cur.append(l); blocks.append('\n'.join(cur)); cur = None; mode = 'tail'
+              elif mode == 'ev':
+                  if not l.startswith('DTSTAMP'): cur.append(l)
+              elif mode == 'head': head.append(l)
+              else: tail.append(l)
+          out = head + [b for b in sorted(blocks)] + tail
+          open(p, 'w', encoding='utf-8', newline='').write('\r\n'.join('\n'.join(out).split('\n')))
+          PYEOF
           end=$((SECONDS + 55*60))
           n=0
           while true; do
             # calendar every pass (~1 min); AnyList every 3rd pass (~3 min)
-            curl -sSL --fail "$ICS_URL" -o calendar.ics.new && mv calendar.ics.new calendar.ics || echo "calendar fetch failed"
+            curl -sSL --fail "$ICS_URL" -o calendar.ics.new && python3 /tmp/norm-ics.py calendar.ics.new && mv calendar.ics.new calendar.ics || echo "calendar fetch failed"
             rm -f calendar.ics.new
             if [ $((n % 3)) -eq 0 ]; then node relay/anylist-sync.js || echo "sync failed, will retry"; fi
             n=$((n + 1))
