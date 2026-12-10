@@ -1,6 +1,21 @@
 {
   "items": [
     {
+      "name": "Pencils",
+      "list": "Things To Buy",
+      "added": "2026-11-14T10:00:40.804Z"
+    },
+    {
+      "name": "Leña",
+      "list": "Things To Buy",
+      "added": "2026-11-22T17:24:16.373Z"
+    },
+    {
+      "name": "Calcetines para Leo",
+      "list": "Things To Buy",
+      "added": "2026-12-03T18:33:40.110Z"
+    },
+    {
       "name": "Belows",
       "list": "Grocery List",
       "added": "2026-11-14T10:25:28.639Z"
@@ -26,6 +41,25 @@
       "added": "2026-12-06T08:28:58.534Z"
     },
     {
+      "name": "Clean pincho",
+      "list": "Recurring Tasks"
+    },
+    {
+      "name": "Groom pincho",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
+      "name": "Meal planning",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
+      "name": "Xmas Present Eden & Jonah",
+      "list": "To Do",
+      "added": "2026-11-11T21:45:54.525Z"
+    },
+    {
       "name": "Bring Christmasy things for Leo's school",
       "list": "To Do",
       "added": "2026-12-10T20:17:08.980Z"
@@ -44,6 +78,11 @@
       "name": "NordVPN",
       "list": "To Do",
       "added": "2026-10-22T17:35:40.894Z"
+    },
+    {
+      "name": "Take family photo for Leo's school",
+      "list": "To Do",
+      "added": "2026-12-01T08:45:56.698Z"
     },
     {
       "name": "Fix blinder living room",
@@ -77,11 +116,6 @@
       "list": "To Do"
     },
     {
-      "name": "Xmas Present Eden & Jonah",
-      "list": "To Do",
-      "added": "2026-11-11T21:45:54.525Z"
-    },
-    {
       "name": "Decide what to do with living room carpet",
       "list": "To Do"
     },
@@ -94,11 +128,6 @@
       "name": "Download star trek tng",
       "list": "To Do",
       "added": "2026-11-29T13:08:03.404Z"
-    },
-    {
-      "name": "Take family photo for Leo's school",
-      "list": "To Do",
-      "added": "2026-12-01T08:45:56.698Z"
     },
     {
       "name": "Buy ink for printer",
@@ -114,35 +143,6 @@
       "name": "Change Leo to toddler bed",
       "list": "To Do",
       "added": "2026-12-04T12:07:53.559Z"
-    },
-    {
-      "name": "Pencils",
-      "list": "Things To Buy",
-      "added": "2026-11-14T10:00:40.804Z"
-    },
-    {
-      "name": "Leña",
-      "list": "Things To Buy",
-      "added": "2026-11-22T17:24:16.373Z"
-    },
-    {
-      "name": "Calcetines para Leo",
-      "list": "Things To Buy",
-      "added": "2026-12-03T18:33:40.110Z"
-    },
-    {
-      "name": "Clean pincho",
-      "list": "Recurring Tasks"
-    },
-    {
-      "name": "Groom pincho",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
-    },
-    {
-      "name": "Meal planning",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
     }
   ]
 }
