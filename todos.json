@@ -1,18 +1,29 @@
 {
   "items": [
     {
-      "name": "Clean pincho",
-      "list": "Recurring Tasks"
+      "name": "Belows",
+      "list": "Grocery List",
+      "added": "2026-11-14T10:25:28.639Z"
     },
     {
-      "name": "Groom pincho",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "String",
+      "list": "Grocery List",
+      "added": "2026-12-05T10:32:43.581Z"
     },
     {
-      "name": "Meal planning",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "Shiro miso",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:28:58.534Z"
+    },
+    {
+      "name": "Sake",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:28:58.534Z"
+    },
+    {
+      "name": "Garlic Cloves",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:28:58.534Z"
     },
     {
       "name": "Pencils",
@@ -28,6 +39,20 @@
       "name": "Calcetines para Leo",
       "list": "Things To Buy",
       "added": "2026-12-03T18:33:40.110Z"
+    },
+    {
+      "name": "Clean pincho",
+      "list": "Recurring Tasks"
+    },
+    {
+      "name": "Groom pincho",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
+      "name": "Meal planning",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
     },
     {
       "name": "Decide what to do with living room carpet",
@@ -113,31 +138,6 @@
       "name": "Fix tippi back into the living room",
       "list": "To Do",
       "added": "2026-12-04T12:07:53.559Z"
-    },
-    {
-      "name": "Belows",
-      "list": "Grocery List",
-      "added": "2026-11-14T10:25:28.639Z"
-    },
-    {
-      "name": "String",
-      "list": "Grocery List",
-      "added": "2026-12-05T10:32:43.581Z"
-    },
-    {
-      "name": "Shiro miso",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:28:58.534Z"
-    },
-    {
-      "name": "Sake",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:28:58.534Z"
-    },
-    {
-      "name": "Garlic Cloves",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:28:58.534Z"
     }
   ]
 }
