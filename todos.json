@@ -26,8 +26,47 @@
       "added": "2026-12-06T08:28:58.534Z"
     },
     {
+      "name": "Pencils",
+      "list": "Things To Buy",
+      "added": "2026-11-14T10:00:40.804Z"
+    },
+    {
+      "name": "Leña",
+      "list": "Things To Buy",
+      "added": "2026-11-22T17:24:16.373Z"
+    },
+    {
+      "name": "Calcetines para Leo",
+      "list": "Things To Buy",
+      "added": "2026-12-03T18:33:40.110Z"
+    },
+    {
+      "name": "Clean pincho",
+      "list": "Recurring Tasks"
+    },
+    {
+      "name": "Groom pincho",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
+      "name": "Meal planning",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
       "name": "Decide what to do with living room carpet",
       "list": "To Do"
+    },
+    {
+      "name": "Clean vacuum cleaners' filters",
+      "list": "To Do",
+      "added": "2026-12-10T07:41:23.691Z"
+    },
+    {
+      "name": "Buy presents for Leo's teachers",
+      "list": "To Do",
+      "added": "2026-12-09T14:35:36.316Z"
     },
     {
       "name": "Get car seat for Leo grupo 2",
@@ -46,11 +85,6 @@
     {
       "name": "Sell or give away Leo's old toys",
       "list": "To Do"
-    },
-    {
-      "name": "Buy presents for Leo's teachers",
-      "list": "To Do",
-      "added": "2026-12-09T14:35:36.316Z"
     },
     {
       "name": "Sell or give away Leo' s old clothes and things",
@@ -109,35 +143,6 @@
       "name": "Fix tippi back into the living room",
       "list": "To Do",
       "added": "2026-12-04T12:07:53.559Z"
-    },
-    {
-      "name": "Pencils",
-      "list": "Things To Buy",
-      "added": "2026-11-14T10:00:40.804Z"
-    },
-    {
-      "name": "Leña",
-      "list": "Things To Buy",
-      "added": "2026-11-22T17:24:16.373Z"
-    },
-    {
-      "name": "Calcetines para Leo",
-      "list": "Things To Buy",
-      "added": "2026-12-03T18:33:40.110Z"
-    },
-    {
-      "name": "Clean pincho",
-      "list": "Recurring Tasks"
-    },
-    {
-      "name": "Groom pincho",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
-    },
-    {
-      "name": "Meal planning",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
     }
   ]
 }
