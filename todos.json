@@ -16,6 +16,20 @@
       "added": "2026-12-11T13:26:05.251Z"
     },
     {
+      "name": "Clean pincho",
+      "list": "Recurring Tasks"
+    },
+    {
+      "name": "Groom pincho",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
+      "name": "Meal planning",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
       "name": "Xmas Present Eden & Jonah",
       "list": "To Do",
       "added": "2026-11-11T21:45:54.525Z"
@@ -114,20 +128,6 @@
       "name": "Garlic Cloves",
       "list": "Grocery List",
       "added": "2026-12-06T08:28:58.534Z"
-    },
-    {
-      "name": "Clean pincho",
-      "list": "Recurring Tasks"
-    },
-    {
-      "name": "Groom pincho",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
-    },
-    {
-      "name": "Meal planning",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
     }
   ]
 }
