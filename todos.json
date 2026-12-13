@@ -1,36 +1,6 @@
 {
   "items": [
     {
-      "name": "Ramen noodles",
-      "list": "Grocery List",
-      "added": "2026-12-11T12:49:15.689Z"
-    },
-    {
-      "name": "String",
-      "list": "Grocery List",
-      "added": "2026-12-05T10:32:43.581Z"
-    },
-    {
-      "name": "Garlic Cloves",
-      "list": "Grocery List",
-      "added": "2026-12-06T08:28:58.534Z"
-    },
-    {
-      "name": "Leña",
-      "list": "Things To Buy",
-      "added": "2026-11-22T17:24:16.373Z"
-    },
-    {
-      "name": "Calcetines para Leo",
-      "list": "Things To Buy",
-      "added": "2026-12-03T18:33:40.110Z"
-    },
-    {
-      "name": "Bellows",
-      "list": "Things To Buy",
-      "added": "2026-12-11T13:26:05.251Z"
-    },
-    {
       "name": "Xmas Present Eden & Jonah",
       "list": "To Do",
       "added": "2026-11-11T21:45:54.525Z"
@@ -114,6 +84,36 @@
       "name": "Change Leo to toddler bed",
       "list": "To Do",
       "added": "2026-12-04T12:07:53.559Z"
+    },
+    {
+      "name": "Ramen noodles",
+      "list": "Grocery List",
+      "added": "2026-12-11T12:49:15.689Z"
+    },
+    {
+      "name": "String",
+      "list": "Grocery List",
+      "added": "2026-12-05T10:32:43.581Z"
+    },
+    {
+      "name": "Garlic Cloves",
+      "list": "Grocery List",
+      "added": "2026-12-06T08:28:58.534Z"
+    },
+    {
+      "name": "Leña",
+      "list": "Things To Buy",
+      "added": "2026-11-22T17:24:16.373Z"
+    },
+    {
+      "name": "Calcetines para Leo",
+      "list": "Things To Buy",
+      "added": "2026-12-03T18:33:40.110Z"
+    },
+    {
+      "name": "Bellows",
+      "list": "Things To Buy",
+      "added": "2026-12-11T13:26:05.251Z"
     },
     {
       "name": "Clean pincho",
