@@ -1063,7 +1063,7 @@ function applyTimeState(el, ev) {
 // Google Maps photo for events that have a location (square 7-day notes only).
 // Google Places API (New) key, restricted to this site's HTTP referrer. Empty = no photos.
 const PLACES_KEY = '';
-const PHOTO_KEY = 'place_photos';   // location text -> { t, u }; u is '' when no photo was found (cached so each place is looked up once)
+const PHOTO_KEY = 'place_photos_v2';   // location text -> { t, u }; u is '' when no photo was found (cached so each place is looked up once)
 const PHOTO_TTL = 30 * 24 * 60 * 60 * 1000;
 let _photos = {};
 try { _photos = JSON.parse(localStorage.getItem(PHOTO_KEY) || '{}'); } catch (e) { _photos = {}; }
@@ -1077,21 +1077,53 @@ function paintPhoto(chip, url) {
   chip.style.backgroundPosition = 'center';
 }
 
-function applyPlacePhoto(chip, ev) {
-  const loc = (ev.location || '').trim();
-  if (!PLACES_KEY || !loc) return;
-  const c = _photos[loc];
-  if (c && Date.now() - c.t < PHOTO_TTL) { if (c.u) paintPhoto(chip, c.u); return; }
-  if (_photoWaiting[loc]) { _photoWaiting[loc].push(chip); return; }
-  _photoWaiting[loc] = [chip];
-  fetch('https://places.googleapis.com/v1/places:searchText', {
+// Keyless lookup: OpenStreetMap Nominatim geocodes the location, then Wikimedia Commons is searched for a geotagged
+// photo within 150 m; if there is none, the OSM map tile at that spot is used. Both are CORS-enabled and free.
+function lookupKeyless(loc) {
+  const short = loc.split(',').slice(0, 3).join(',');
+  return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(loc))
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(g => {
+      if (!g.length) return fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(short)).then(r => r.json());
+      return g;
+    })
+    .then(g => {
+      if (!g.length) return '';
+      const lat = parseFloat(g[0].lat), lon = parseFloat(g[0].lon);
+      return fetch('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggsnamespace=6&ggslimit=1&ggsradius=150&ggscoord=' + lat + '%7C' + lon + '&prop=imageinfo&iiprop=url&iiurlwidth=500')
+        .then(r => r.json()).then(d => {
+          const pg = d.query && d.query.pages && Object.values(d.query.pages)[0];
+          const ii = pg && pg.imageinfo && pg.imageinfo[0];
+          if (ii && ii.thumburl && /\.(jpe?g|png)$/i.test(ii.thumburl)) return ii.thumburl;
+          const z = 17, n = Math.pow(2, z);
+          const x = Math.floor((lon + 180) / 360 * n);
+          const y = Math.floor((1 - Math.log(Math.tan(lat * Math.PI / 180) + 1 / Math.cos(lat * Math.PI / 180)) / Math.PI) / 2 * n);
+          return 'https://tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png';
+        });
+    });
+}
+
+function lookupGoogle(loc) {
+  return fetch('https://places.googleapis.com/v1/places:searchText', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': PLACES_KEY, 'X-Goog-FieldMask': 'places.photos' },
     body: JSON.stringify({ textQuery: loc, pageSize: 1 })
   }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
     const pl = d.places && d.places[0];
-    const u = pl && pl.photos && pl.photos.length ? 'https://places.googleapis.com/v1/' + pl.photos[0].name + '/media?maxHeightPx=500&maxWidthPx=500&key=' + PLACES_KEY : '';
-    _photos[loc] = { t: Date.now(), u };
+    return pl && pl.photos && pl.photos.length ? 'https://places.googleapis.com/v1/' + pl.photos[0].name + '/media?maxHeightPx=500&maxWidthPx=500&key=' + PLACES_KEY : '';
+  });
+}
+
+function applyPlacePhoto(chip, ev) {
+  const loc = (ev.location || '').trim();
+  if (!loc) return;
+  const c = _photos[loc];
+  if (c && Date.now() - c.t < PHOTO_TTL) { if (c.u) paintPhoto(chip, c.u); return; }
+  if (_photoWaiting[loc]) { _photoWaiting[loc].push(chip); return; }
+  _photoWaiting[loc] = [chip];
+  // Google Places photo when a key is set (falling back to keyless), otherwise keyless only
+  (PLACES_KEY ? lookupGoogle(loc).then(u => u || lookupKeyless(loc)) : lookupKeyless(loc)).then(u => {
+    _photos[loc] = { t: Date.now(), u: u || '' };
     try { localStorage.setItem(PHOTO_KEY, JSON.stringify(_photos)); } catch (e) {}
     const chips = _photoWaiting[loc] || [];
     delete _photoWaiting[loc];
