@@ -9,6 +9,14 @@ window.Todos = (function () {
   const RESOLVED_MS = 15 * 60 * 1000;   // hide a resolved item until the next syncs catch up
   let items = [];   // [{ name, list, added? }]
 
+  // Google Places API (New) key, restricted to this site's HTTP referrer. Empty = no map photos.
+  const PLACES_KEY = '';
+  const PHOTO_KEY = 'todos_photos';   // item text -> photo URL, or '' when no place matched (cached so each item is looked up once)
+  const PHOTO_TTL = 30 * 24 * 60 * 60 * 1000;
+  let photos = {};
+  try { photos = JSON.parse(localStorage.getItem(PHOTO_KEY) || '{}'); } catch (e) { photos = {}; }
+  const pending = {};
+
   function load() {
     try { items = JSON.parse(localStorage.getItem(CACHE_KEY) || '[]'); } catch (e) { items = []; }
   }
@@ -92,6 +100,29 @@ window.Todos = (function () {
       }
       inner.style.fontSize = lo + 'px';
     });
+  }
+
+  // Look the item text up on Google Maps; keep the first photo only if the place name shares a word with the text
+  function lookupPhoto(text) {
+    if (!PLACES_KEY || pending[text]) return;
+    const c = photos[text];
+    if (c && Date.now() - c.t < PHOTO_TTL) return;
+    if (text.split(/\s+/).length > 6) return;   // long sentences are tasks, not places
+    pending[text] = true;
+    fetch('https://places.googleapis.com/v1/places:searchText', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': PLACES_KEY, 'X-Goog-FieldMask': 'places.displayName,places.photos' },
+      body: JSON.stringify({ textQuery: text, pageSize: 1 })
+    }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(function (d) {
+      const pl = d.places && d.places[0];
+      const words = t => t.toLowerCase().split(/[^a-z0-9\u00C0-\u024F]+/).filter(w => w.length > 3);
+      const nm = pl && pl.displayName && pl.displayName.text || '';
+      const ok = pl && pl.photos && pl.photos.length && words(text).some(w => words(nm).indexOf(w) >= 0);
+      photos[text] = { t: Date.now(), u: ok ? 'https://places.googleapis.com/v1/' + pl.photos[0].name + '/media?maxHeightPx=400&maxWidthPx=400&key=' + PLACES_KEY : '' };
+      try { localStorage.setItem(PHOTO_KEY, JSON.stringify(photos)); } catch (e) {}
+      delete pending[text];
+      if (photos[text].u) render();
+    }).catch(function () { delete pending[text]; });
   }
 
   // Plain text only: strip emoji and decorative symbols (astral-plane chars, arrows/symbols/dingbats, variation selectors, ZWJ)
@@ -206,6 +237,11 @@ window.Todos = (function () {
         el.style.height = side + 'px';
         el.style.background = 'linear-gradient(' + (150 + (h >>> 5) % 60) + 'deg, hsl(' + hue + ',70%,80%), hsl(' + hue + ',68%,68%))';
         el.style.transform = 'rotate(' + ((h >>> 3) % 70 / 10 - 3.5) + 'deg)';
+        const ph = photos[it.name];
+        if (ph && ph.u) {
+          el.classList.add('todo-photo');
+          el.style.background = 'linear-gradient(rgba(0,0,0,0.25), rgba(0,0,0,0.55)), url("' + ph.u + '") center/cover';
+        } else lookupPhoto(it.name);
         el.addEventListener('click', function () { askResolve(it); });
         line.appendChild(el);
         notes.push(el);
