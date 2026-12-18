@@ -119,7 +119,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   var s = document.createElement('div');
   s.style.cssText = 'position:fixed;top:0;right:0;background:red;color:white;font-size:20px;padding:4px 10px;z-index:9999;';
-  s.textContent = 'v39';
+  var vm = ((document.querySelector('script[src*="app.js"]') || {}).src || '').match(/\?v=(\d+)/);
+  s.textContent = 'v' + (vm ? vm[1] : '?');   // follows the ?v= in index.html
   document.body.appendChild(s);
 });
 
