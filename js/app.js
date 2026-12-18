@@ -548,6 +548,7 @@ function render7Day() {
       const ms = noteStyle(ev.title || '', date);
       chip.style.cssText = `transform:rotate(${ms.rotation}deg);color:rgba(0,0,0,0.72);flex-shrink:0;aspect-ratio:1/1;height:calc(100% - 10px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;border-radius:3px;border-top:3px solid rgba(0,0,0,0.15);font-size:2.8rem;font-weight:600;word-break:normal;overflow-wrap:normal;overflow:hidden;box-shadow:2px 3px 7px rgba(0,0,0,0.25);`;
       applyNoteBg(chip, ms);
+      applyPlacePhoto(chip, ev);
       const mTitle = document.createElement('div');
       mTitle.style.whiteSpace = 'pre-line';
       mTitle.textContent = stackVs(flagTitle(ev.title)) || 'Event';
@@ -566,6 +567,7 @@ function render7Day() {
         const ns = noteStyle(ev.title || '', date);
         chip.style.cssText = `transform:rotate(${ns.rotation}deg);color:rgba(0,0,0,0.72);flex-shrink:0;aspect-ratio:1/1;height:calc(100% - 10px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;border-radius:3px;border-top:3px solid rgba(0,0,0,0.15);font-size:2.8rem;font-weight:600;word-break:normal;overflow-wrap:normal;overflow:hidden;box-shadow:2px 3px 7px rgba(0,0,0,0.25);`;
         applyNoteBg(chip, ns);
+        applyPlacePhoto(chip, ev);
         const allDay = ev.start.getHours() === 0 && ev.start.getMinutes() === 0;
         if (!allDay) {
           const timeDiv = document.createElement('div');
@@ -1057,6 +1059,45 @@ function applyTimeState(el, ev) {
 
 // Apply noteStyle background to a chip element using separate properties
 // (avoids Tizen misrendering layered background shorthand)
+// Google Maps photo for events that have a location (square 7-day notes only).
+// Google Places API (New) key, restricted to this site's HTTP referrer. Empty = no photos.
+const PLACES_KEY = '';
+const PHOTO_KEY = 'place_photos';   // location text -> { t, u }; u is '' when no photo was found (cached so each place is looked up once)
+const PHOTO_TTL = 30 * 24 * 60 * 60 * 1000;
+let _photos = {};
+try { _photos = JSON.parse(localStorage.getItem(PHOTO_KEY) || '{}'); } catch (e) { _photos = {}; }
+const _photoWaiting = {};   // location -> chips waiting for the lookup
+
+function paintPhoto(chip, url) {
+  chip.classList.add('place-photo');
+  chip.style.backgroundColor = '#333';
+  chip.style.backgroundImage = 'linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.6)), url("' + url + '")';
+  chip.style.backgroundSize = 'cover';
+  chip.style.backgroundPosition = 'center';
+}
+
+function applyPlacePhoto(chip, ev) {
+  const loc = (ev.location || '').trim();
+  if (!PLACES_KEY || !loc) return;
+  const c = _photos[loc];
+  if (c && Date.now() - c.t < PHOTO_TTL) { if (c.u) paintPhoto(chip, c.u); return; }
+  if (_photoWaiting[loc]) { _photoWaiting[loc].push(chip); return; }
+  _photoWaiting[loc] = [chip];
+  fetch('https://places.googleapis.com/v1/places:searchText', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': PLACES_KEY, 'X-Goog-FieldMask': 'places.photos' },
+    body: JSON.stringify({ textQuery: loc, pageSize: 1 })
+  }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+    const pl = d.places && d.places[0];
+    const u = pl && pl.photos && pl.photos.length ? 'https://places.googleapis.com/v1/' + pl.photos[0].name + '/media?maxHeightPx=500&maxWidthPx=500&key=' + PLACES_KEY : '';
+    _photos[loc] = { t: Date.now(), u };
+    try { localStorage.setItem(PHOTO_KEY, JSON.stringify(_photos)); } catch (e) {}
+    const chips = _photoWaiting[loc] || [];
+    delete _photoWaiting[loc];
+    if (u) chips.forEach(ch => paintPhoto(ch, u));
+  }).catch(() => { delete _photoWaiting[loc]; });
+}
+
 function applyNoteBg(el, ns) {
   el.style.backgroundColor = ns.solid;
   el.style.backgroundImage = ns.patternImage ? ns.patternImage + ', ' + ns.tint : ns.tint;
