@@ -1,18 +1,19 @@
 {
   "items": [
     {
-      "name": "Clean pincho",
-      "list": "Recurring Tasks"
+      "name": "Leña",
+      "list": "Things To Buy",
+      "added": "2026-11-22T17:24:16.373Z"
     },
     {
-      "name": "Groom pincho",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "Calcetines para Leo",
+      "list": "Things To Buy",
+      "added": "2026-12-03T18:33:40.110Z"
     },
     {
-      "name": "Meal planning",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "Bellows",
+      "list": "Things To Buy",
+      "added": "2026-12-11T13:26:05.251Z"
     },
     {
       "name": "Bonjella",
@@ -38,21 +39,6 @@
       "name": "Swede",
       "list": "UK",
       "added": "2026-12-20T09:19:58.335Z"
-    },
-    {
-      "name": "Leña",
-      "list": "Things To Buy",
-      "added": "2026-11-22T17:24:16.373Z"
-    },
-    {
-      "name": "Calcetines para Leo",
-      "list": "Things To Buy",
-      "added": "2026-12-03T18:33:40.110Z"
-    },
-    {
-      "name": "Bellows",
-      "list": "Things To Buy",
-      "added": "2026-12-11T13:26:05.251Z"
     },
     {
       "name": "Fix tippi back into the living room",
@@ -148,6 +134,20 @@
       "name": "Fix balcony lamp",
       "list": "To Do",
       "added": "2026-12-19T16:57:37.308Z"
+    },
+    {
+      "name": "Clean pincho",
+      "list": "Recurring Tasks"
+    },
+    {
+      "name": "Groom pincho",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
+      "name": "Meal planning",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
     }
   ]
 }
