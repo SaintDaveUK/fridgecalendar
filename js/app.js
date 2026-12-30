@@ -591,6 +591,19 @@ function render7Day() {
     col.appendChild(eventsDiv);
     container.appendChild(col);
   }
+  // If a day has more notes than fit across the row, shrink its notes (squares) until they all fit.
+  container.querySelectorAll('.sd-events').forEach(ed => {
+    const chips = Array.from(ed.querySelectorAll('.sd-event'));
+    if (!chips.length || !ed.clientWidth) return;
+    const cs = getComputedStyle(ed);
+    const gap = parseFloat(cs.columnGap) || 5;
+    const availW = ed.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const natural = chips[0].offsetHeight;
+    const size = Math.floor((availW - gap * (chips.length - 1)) / chips.length) - 1;
+    if (size > 0 && size < natural) {
+      chips.forEach(c => { c.style.height = size + 'px'; c.style.width = size + 'px'; });
+    }
+  });
   container.querySelectorAll('.sd-event').forEach(fitNote);
 }
 
