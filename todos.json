@@ -1,18 +1,19 @@
 {
   "items": [
     {
-      "name": "Clean pincho",
-      "list": "Recurring Tasks"
+      "name": "Leña",
+      "list": "Things To Buy",
+      "added": "2026-11-22T17:24:16.373Z"
     },
     {
-      "name": "Groom pincho",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "Calcetines para Leo",
+      "list": "Things To Buy",
+      "added": "2026-12-03T18:33:40.110Z"
     },
     {
-      "name": "Meal planning",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "Bellows",
+      "list": "Things To Buy",
+      "added": "2026-12-11T13:26:05.251Z"
     },
     {
       "name": "Potatoes",
@@ -45,19 +46,28 @@
       "added": "2026-12-30T12:58:38.092Z"
     },
     {
-      "name": "Leña",
-      "list": "Things To Buy",
-      "added": "2026-11-22T17:24:16.373Z"
+      "name": "Hake",
+      "list": "Grocery List",
+      "added": "2026-12-30T13:01:45.343Z"
     },
     {
-      "name": "Calcetines para Leo",
-      "list": "Things To Buy",
-      "added": "2026-12-03T18:33:40.110Z"
+      "name": "Christmas crackers",
+      "list": "Grocery List",
+      "added": "2026-12-30T13:01:45.343Z"
     },
     {
-      "name": "Bellows",
-      "list": "Things To Buy",
-      "added": "2026-12-11T13:26:05.251Z"
+      "name": "Clean pincho",
+      "list": "Recurring Tasks"
+    },
+    {
+      "name": "Groom pincho",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
+    },
+    {
+      "name": "Meal planning",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
     },
     {
       "name": "Bonjella",
