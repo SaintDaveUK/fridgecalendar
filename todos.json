@@ -1,39 +1,28 @@
 {
   "items": [
     {
-      "name": "Potatoes",
-      "list": "Grocery List",
-      "added": "2026-12-30T12:58:38.092Z"
+      "name": "Bonjella",
+      "list": "UK",
+      "added": "2026-12-20T09:19:58.335Z"
     },
     {
-      "name": "Creme Fraiche",
-      "list": "Grocery List",
-      "added": "2026-12-30T15:34:13.922Z"
+      "name": "Canasten",
+      "list": "UK",
+      "added": "2026-12-20T09:19:58.335Z"
     },
     {
-      "name": "Hake",
-      "list": "Grocery List",
-      "added": "2026-12-30T13:01:45.343Z"
+      "name": "Clean pincho",
+      "list": "Recurring Tasks"
     },
     {
-      "name": "Christmas crackers",
-      "list": "Grocery List",
-      "added": "2026-12-30T13:01:45.343Z"
+      "name": "Groom pincho",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
     },
     {
-      "name": "Kidney beans",
-      "list": "Grocery List",
-      "added": "2026-12-30T15:34:13.922Z"
-    },
-    {
-      "name": "Peppercorns",
-      "list": "Grocery List",
-      "added": "2026-12-30T15:34:13.922Z"
-    },
-    {
-      "name": "Canned Tomatoes",
-      "list": "Grocery List",
-      "added": "2026-12-30T15:34:13.922Z"
+      "name": "Meal planning",
+      "list": "Recurring Tasks",
+      "added": "2026-10-24T15:06:40.222Z"
     },
     {
       "name": "Fix tippi back into the living room",
@@ -127,28 +116,39 @@
       "added": "2026-12-19T16:57:37.308Z"
     },
     {
-      "name": "Clean pincho",
-      "list": "Recurring Tasks"
+      "name": "Potatoes",
+      "list": "Grocery List",
+      "added": "2026-12-30T12:58:38.092Z"
     },
     {
-      "name": "Groom pincho",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "Creme Fraiche",
+      "list": "Grocery List",
+      "added": "2026-12-30T15:34:13.922Z"
     },
     {
-      "name": "Meal planning",
-      "list": "Recurring Tasks",
-      "added": "2026-10-24T15:06:40.222Z"
+      "name": "Hake",
+      "list": "Grocery List",
+      "added": "2026-12-30T13:01:45.343Z"
     },
     {
-      "name": "Bonjella",
-      "list": "UK",
-      "added": "2026-12-20T09:19:58.335Z"
+      "name": "Christmas crackers",
+      "list": "Grocery List",
+      "added": "2026-12-30T13:01:45.343Z"
     },
     {
-      "name": "Canasten",
-      "list": "UK",
-      "added": "2026-12-20T09:19:58.335Z"
+      "name": "Kidney beans",
+      "list": "Grocery List",
+      "added": "2026-12-30T15:34:13.922Z"
+    },
+    {
+      "name": "Peppercorns",
+      "list": "Grocery List",
+      "added": "2026-12-30T15:34:13.922Z"
+    },
+    {
+      "name": "Canned Tomatoes",
+      "list": "Grocery List",
+      "added": "2026-12-30T15:34:13.922Z"
     },
     {
       "name": "Leña",
